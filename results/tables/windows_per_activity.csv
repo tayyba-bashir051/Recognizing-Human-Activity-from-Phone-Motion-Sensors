@@ -1,0 +1,7 @@
+label,activity,train_windows,test_windows,matches_table
+0,WALKING,1226,496,True
+1,WALKING_UPSTAIRS,1073,471,True
+2,WALKING_DOWNSTAIRS,986,420,True
+3,SITTING,1286,491,True
+4,STANDING,1374,532,True
+5,LAYING,1407,537,True
