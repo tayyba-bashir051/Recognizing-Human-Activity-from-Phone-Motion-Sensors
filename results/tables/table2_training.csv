@@ -1,0 +1,9 @@
+item,value
+Trainable parameters,46982
+Initial loss (before training),1.8049
+Best epoch (lowest validation loss),8
+Training loss at best epoch,0.1166
+Validation loss at best epoch,0.1092
+Validation accuracy at best epoch,0.963
+Training time (minutes),16.5
+Hardware,"CPU: Intel Core i5-6300U @ 2.40 GHz, 8 GB RAM (no GPU)"
