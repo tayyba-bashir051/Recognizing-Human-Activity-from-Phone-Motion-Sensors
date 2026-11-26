@@ -10,8 +10,10 @@ Every recurrent layer is **written by hand in PyTorch** from its equations: an R
 
 ## Links
 
-- 📝 **Medium blog:** [PASTE MEDIUM LINK HERE](PASTE_MEDIUM_LINK_HERE)
-- 💼 **LinkedIn post:** [PASTE LINKEDIN LINK HERE](PASTE_LINKEDIN_LINK_HERE)
+| | 📝 Medium blog | 💼 LinkedIn post |
+|---|---|---|
+| **Tayyba Bashir** | [Read the blog](https://medium.com/@Tayyba_Bashir/what-does-a-neural-network-look-at-when-you-walk-e737773752e2) | [See the post](https://lnkd.in/p/dVqZKkhC) |
+| **Moomal Eman** | [Read the blog](https://medium.com/@moomaleman41/where-does-an-lstm-look-teaching-a-network-to-recognise-what-you-are-doing-from-your-phone-38e350c5f79e?sharedUserId=moomaleman41) | [See the post](https://www.linkedin.com/feed/update/urn:li:activity:7531757641715597312/) |
 
 ## Results at a glance
 
