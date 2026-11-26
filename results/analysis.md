@@ -8,6 +8,47 @@ The moving activities (walking, upstairs, downstairs) show large signals that re
 
 *Note: each panel has its own y-axis scale, so the still activities look wiggly even though their values are about 10 times smaller.*
 
+## Data
+
+All 6 activities have exactly the number of train and test windows given in the assignment (see `tables/windows_per_activity.csv`).
+
+| | Train | Validation | Test |
+|---|---|---|---|
+| Windows | 5,891 | 1,461 | 2,947 |
+| Volunteers | 17 | 4 (3, 15, 25, 30) | 9 |
+
+No volunteer appears in more than one set.
+
+Mean and standard deviation of each channel, computed on the training windows only and used to standardise all three sets:
+
+| Channel | Mean | Std |
+|---|---|---|
+| body_acc_x | -0.00070 | 0.19890 |
+| body_acc_y | -0.00027 | 0.12258 |
+| body_acc_z | -0.00032 | 0.10899 |
+| body_gyro_x | -0.00076 | 0.40147 |
+| body_gyro_y | -0.00077 | 0.38923 |
+| body_gyro_z | -0.00029 | 0.26513 |
+| total_acc_x | 0.79997 | 0.41944 |
+| total_acc_y | 0.02070 | 0.38310 |
+| total_acc_z | 0.07647 | 0.37673 |
+
+## Network
+
+BiLSTM (64 hidden units per direction) → attention → `nn.Linear(128, 6)`.
+
+Number of trainable parameters, by hand (D = 9 inputs, H = 64 hidden units):
+
+| Part | Calculation | Parameters |
+|---|---|---|
+| One LSTM | W (4H × D) + U (4H × H) + b (4H) = 2,304 + 16,384 + 256 | 18,944 |
+| BiLSTM (two LSTMs) | 2 × 18,944 | 37,888 |
+| Attention | Wa (64 × 2H) + ba (64) + v (64) = 8,192 + 64 + 64 | 8,320 |
+| Linear layer | weights (2H × 6) + bias (6) = 768 + 6 | 774 |
+| **Total** | 37,888 + 8,320 + 774 | **46,982** |
+
+PyTorch counts the same number (46,982). The LSTM returns shape (B, 128, 64) and the BiLSTM (B, 128, 128), and the attention weights of every window are positive and add up to 1.
+
 ## Training
 
 ![Training curves](figures/training_curves.png)
